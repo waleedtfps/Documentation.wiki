@@ -737,5 +737,142 @@ We don’t recommend using indexes for keys if the order of items may change.
   [anti-pattern]: https://facebook.github.io/react/blog/2015/12/16/ismounted-antipattern.html
 
 
+Public methods#
+By default, any methods your components have are considered to be private and are not published. Mark your public methods with JSDoc @public tag to get them published in the docs:
+
+/**
+ * Insert text at cursor position.
+ *
+ * @param {string} text
+ * @public
+ */
+insertAtCursor(text) {
+  // ...
+}
+Ignoring props#
+By default, all props your components have are considered to be public and are published. In some rare cases, you might want to remove a prop from the documentation while keeping it in the code. To do so, mark the prop with JSDoc @ignore tag to remove it from the docs:
+
+MyComponent.propTypes = {
+  /**
+   * A prop that should not be visible in the documentation.
+   *
+   * @ignore
+   */
+  hiddenProp: React.PropTypes.string
+}
+Defining custom component names#
+Use @visibleName JSDoc tag to define component names that are used in the Styleguidist UI:
+
+/**
+ * The only true button.
+ *
+ * @visibleName The Best Button Ever 🐙
+ */
+class Button extends React.Component {
+The component will be displayed with a custom “The Best Button Ever 🐙” name and this will not change the name of the component used in the code of your app or Styleguidist examples.
+
+Using JSDoc tags#
+You can use the following JSDoc tags when documenting components, props and methods:
+
+@deprecated
+@see, @link
+@author
+@since
+@version
+When documenting props you can also use:
+
+@param, @arg, @argument
+All tags can render Markdown.
+
+/**
+ * The only true button.
+ *
+ * @version 1.0.1
+ * @author [Artem Sapegin](https://github.com/sapegin)
+ * @author [Andy Krings-Stern](https://github.com/ankri)
+ */
+class Button extends React.Component {
+  static propTypes = {
+    /**
+     * Button label.
+     */
+    children: PropTypes.string.isRequired,
+    /**
+     * The color for the button
+     *
+     * @see See [Wikipedia](https://en.wikipedia.org/wiki/Web_colors#HTML_color_names) for a list of color names
+     * @see See [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) for a list of color names
+     */
+    color: PropTypes.string,
+    /**
+     * The size of the Button
+     *
+     * @since Version 1.0.1
+     */
+    size: PropTypes.oneOf(['small', 'normal', 'large']),
+    /**
+     * The width of the button
+     *
+     * @deprecated Do not use! Use `size` instead!
+     */
+    width: PropTypes.number,
+    /**
+     * Gets called when the user clicks on the button
+     *
+     * @param {SyntheticEvent} event The react `SyntheticEvent`
+     * @param {Object} allProps All props of this Button
+     */
+    onClick: PropTypes.func
+  }
+}
+Writing code examples#
+Code examples in Markdown use ES6+JSX syntax. You can use the current component without explicitly importing it:
+
+// ```jsx inside Button/Readme.md or Button.md
+<Button>Push Me</Button>
+INFO
+Styleguidist uses Bublé to run ES6 code on the frontend, it supports most of the ES6 features.
+
+To use other components, you need to explicitly import them:
+
+// ```jsx inside Panel/Readme.md or Panel.md
+import Button from '../Button'
+;<Panel>
+  <p>
+    Using the Button component in the example of the Panel component:
+  </p>
+  <Button>Push Me</Button>
+</Panel>
+You can also import other modules, like mock data:
+
+// ```jsx inside Markdown
+import mockData from './mocks'
+;<Message content={mockData.hello} />
+Or you can explicitly import all your example dependencies, to make examples easier to copy into your app code:
+
+// ```jsx inside Markdown
+import React from 'react'
+import Button from 'rsg-example/components/Button'
+import Placeholder from 'rsg-example/components/Placeholder'
+INFO
+rsg-example module is an alias defined by the moduleAliases config option.
+
+CAUTION
+You can only use import by editing your Markdown files, not by editing the example code in the browser.
+
+Each example acts as a function component and you can use the useState Hook to handle its state.
+
+// ```jsx inside Markdown
+const [isOpen, setIsOpen] = React.useState(false)
+;<div>
+  <button onClick={() => setIsOpen(true)}>Open</button>
+  <Modal isOpen={isOpen}>
+    <h1>Hallo!</h1>
+    <button onClick={() => setIsOpen(false)}>Close</button>
+  </Modal>
+</div>
+If a component uses React Context, you need a context provider in the example or in a custom Wrapper component.
+
+
 
 **[⬆ back to top](#table-of-contents)**
