@@ -742,22 +742,24 @@ We don’t recommend using indexes for keys if the order of items may change.
 ## Comments
 
 
-  - Describe comments using block comments 
+  - Describe components using block comments 
 
-`// good`
-`/**`
- `* make() returns a new element`
- `* based on the passed in tag name`
- `*`
- `* @param {String} tag`
- `* @return {Element} element`
- `*/`
-`function make(tag) {`
+    ```
+   
+    /**
+     * Describe Component here.
+     * 
+     *
+     * 
+     * 
+     */
+    export default class Button extends React.Component {
 
-  `// ...stuff...`
+      // ...stuff...
 
-  `return element;`
-`}`
+      return element;
+    }
+    ```
 
   - Use `/** ... */` for multi-line comments. Include a description, specify types and values for all parameters and return values.
 
