@@ -21,7 +21,7 @@ This style guide is mostly based on the standards that are currently prevalent i
   1. [Methods](#methods)
   1. [Ordering](#ordering)
   1. [`isMounted`](#ismounted)
-  1. [Comments](#comment)
+  1. [Comments](#comments)
 
 
 ## Basic Rules
@@ -829,7 +829,7 @@ We don’t recommend using indexes for keys if the order of items may change.
     }
     ```
 
-**[⬆ back to top](#table-of-contents)**
+
 
 
 
