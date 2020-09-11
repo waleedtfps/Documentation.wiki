@@ -741,6 +741,18 @@ We don’t recommend using indexes for keys if the order of items may change.
 
 ## Comments
 
+
+  - Describe comments using block comments 
+
+    `  /**`
+ `* Component is described here.`
+ `*`
+ `* 
+ `*/`
+`export default class Button extends React.Component {`
+  `// ...`
+    `}`
+
   - Use `/** ... */` for multi-line comments. Include a description, specify types and values for all parameters and return values.
 
     ```javascript
@@ -828,6 +840,7 @@ We don’t recommend using indexes for keys if the order of items may change.
       return this;
     }
     ```
+
 
 
 
